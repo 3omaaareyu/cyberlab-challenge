@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100D18">
+<title>CYBERLAB — Interactive Challenge</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#100D18;--panel:#191326;--panel2:#211a30;--lav:#C5A3FF;--coral:#FF8066;--gold:#D8BC91;--ink:#EAE5F0;--muted:#9891A5;--line:rgba(197,163,255,.18);--good:#9BD6B1;--bad:#FF9A91}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#39264e88,transparent 34%),radial-gradient(ellipse at 95% 20%,#512d3b55,transparent 30%),var(--bg);color:var(--ink);font:15px/1.65 Manrope,system-ui,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+.wrap{width:min(1080px,92vw);margin:auto;position:relative}.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);font-family:'DM Mono',monospace;letter-spacing:.13em;font-size:12px}.brand{display:flex;gap:10px;align-items:center;color:var(--ink);font-weight:500}.sig{width:28px;height:28px;border:1px solid var(--lav);border-radius:9px;display:grid;place-items:center;color:var(--lav)}.status{color:var(--good)}.hero{padding:76px 0 42px;max-width:780px}.eyebrow{color:var(--gold);font:12px 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(42px,8vw,82px);line-height:1.02;letter-spacing:-.065em;margin:18px 0}.hero h1 span{color:var(--lav)}.hero p{color:var(--muted);max-width:650px;font-size:17px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.btn{border:1px solid var(--line);background:#211a30;color:var(--ink);padding:12px 17px;border-radius:12px;font:600 13px Manrope;cursor:pointer;text-decoration:none;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:var(--lav);box-shadow:0 10px 32px #0005}.primary{background:var(--lav);color:#171020;border-color:var(--lav)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 54px}.tile,.panel{background:linear-gradient(145deg,#211a30dd,#171221ee);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 50px #0002}.tile small{font:11px 'DM Mono';color:var(--gold);letter-spacing:.12em}.tile h3{margin:12px 0 6px}.tile p{margin:0;color:var(--muted);font-size:13px}.section{padding:28px 0 60px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}.sectionhead h2{font-size:clamp(25px,4vw,38px);letter-spacing:-.04em;margin:6px 0}.muted{color:var(--muted)}.quizlayout{display:grid;grid-template-columns:1fr 280px;gap:16px}.question{font-size:20px;font-weight:700;margin:10px 0 20px}.answers{display:grid;gap:10px}.answer{width:100%;text-align:left;background:#171221;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:14px;cursor:pointer;font:500 14px Manrope}.answer:hover:not(:disabled){border-color:var(--lav);background:#2a203a}.answer:disabled{cursor:default;opacity:1}.answer.correct{border-color:var(--good);background:#183126}.answer.wrong{border-color:var(--bad);background:#3b2028}.feedback{margin-top:15px;padding:13px;border-radius:12px;background:#ffffff08;color:var(--muted);min-height:48px}.progress{height:6px;background:#ffffff12;border-radius:99px;overflow:hidden;margin:14px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--lav),var(--coral));transition:width .35s}.stat{font:12px 'DM Mono';color:var(--gold)}.side h3{margin-top:0}.side .big{font:42px 'DM Mono';color:var(--lav)}.tag{display:inline-block;color:var(--gold);font:11px 'DM Mono';letter-spacing:.1em}.phish{border-left:3px solid var(--coral);background:#100d18;padding:16px;border-radius:10px;margin:12px 0}.phish .mail{font:12px 'DM Mono';color:var(--muted)}.phish strong{color:var(--coral)}.choice{display:flex;flex-wrap:wrap;gap:10px}.result{padding:14px;border:1px solid var(--line);border-radius:12px;margin-top:12px;color:var(--muted);min-height:52px}.footer{padding:30px 0 45px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.notice{font-size:12px;color:var(--muted);margin-top:12px}.hidden{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.quizlayout{grid-template-columns:1fr}.hero{padding-top:54px}.sectionhead{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><span class="sig">C</span> CYBERLAB / DIGITAL SAFETY</div><div class="status">● LOCAL CHALLENGE</div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">Interactive learning experience · 01 / Privacy</div>
+<h1>Your Digital<br><span>Footprint.</span></h1>
+<p>Chaque clic laisse parfois une trace. Explore les mécanismes, repère les pièges et apprends à protéger tes informations personnelles à travers trois mini-expériences.</p>
+<div class="actions"><a class="btn primary" href="#quiz">Commencer les défis ↗</a><a class="btn" href="#simulation">Explorer la simulation</a></div>
+</section>
+<div class="grid">
+<article class="tile"><small>01 / KNOWLEDGE</small><h3>Cyber Quiz</h3><p>Teste tes connaissances sur les cookies, l'historique, HTTPS et les données personnelles.</p></article>
+<article class="tile"><small>02 / DETECTION</small><h3>Phishing Test</h3><p>Analyse un message fictif et apprends à repérer les signaux d'alerte.</p></article>
+<article class="tile"><small>03 / ACTION</small><h3>Privacy Lab</h3><p>Découvre comment limiter les traces et réduire les risques pour ta vie privée.</p></article>
+</div>
+<section id="quiz" class="section">
+<div class="sectionhead"><div><div class="eyebrow">Challenge 01</div><h2>Cyber Quiz</h2><div class="muted">5 questions · une seule bonne réponse par question</div></div><div class="stat" id="counter">QUESTION 01 / 05</div></div>
+<div class="quizlayout">
+<div class="panel">
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="tag" id="topic">TRACES NUMÉRIQUES</div>
+<div class="question" id="question"></div>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback" aria-live="polite">Choisis une réponse pour découvrir l'explication.</div>
+<div class="actions"><button class="btn primary" id="next" disabled>Question suivante →</button><button class="btn" id="restart">Recommencer</button></div>
+</div>
+<aside class="panel side"><div class="tag">TON SCORE</div><div class="big" id="score">0/5</div><p class="muted">Le score est calculé dans ton navigateur. Aucun nom, e-mail ou mot de passe n'est demandé.</p><div class="notice">Astuce : lis l'explication après chaque réponse, même si tu as trouvé la bonne.</div></aside>
+</div>
+</section>
+<section class="section" id="phishing">
+<div class="sectionhead"><div><div class="eyebrow">Challenge 02</div><h2>Phishing Test</h2><div class="muted">Message fictif — analyse-le avant de choisir.</div></div><span class="tag">SCÉNARIO SIMULÉ</span></div>
+<div class="panel">
+<div class="phish"><div class="mail">De : support-securite@exemple.invalid<br>Objet : ACTION IMMÉDIATE REQUISE</div><p>« Votre compte sera suspendu aujourd'hui. Cliquez sur le lien ci-dessous et confirmez immédiatement votre mot de passe pour éviter le blocage. »</p><strong>→ bouton : VÉRIFIER MON COMPTE</strong></div>
+<p class="question">Quelle est la réaction la plus sûre ?</p>
+<div class="choice"><button class="btn" data-phish="bad">Cliquer rapidement pour éviter le blocage</button><button class="btn" data-phish="good">Ne pas cliquer, vérifier via le site officiel</button><button class="btn" data-phish="bad">Répondre avec son mot de passe</button></div>
+<div class="result" id="phishResult" aria-live="polite">Choisis une réponse pour voir l'analyse.</div>
+</div>
+</section>
+<section class="section" id="privacy">
+<div class="sectionhead"><div><div class="eyebrow">Challenge 03</div><h2>Privacy Lab</h2><div class="muted">Choisis les bons réflexes pour protéger ta vie privée.</div></div></div>
+<div class="panel">
+<p class="question">Un site demande l'accès à ta localisation, à tes contacts et à ton microphone alors que tu veux seulement lire un article. Que fais-tu ?</p>
+<div class="choice"><button class="btn" data-privacy="good">Je refuse les autorisations non nécessaires</button><button class="btn" data-privacy="bad">J'accepte tout pour continuer plus vite</button></div>
+<div class="result" id="privacyResult" aria-live="polite">Les autorisations doivent être limitées à ce qui est réellement utile.</div>
+</div>
+</section>
+<section class="section" id="simulation">
+<div class="sectionhead"><div><div class="eyebrow">Live experience</div><h2>Explorer la simulation</h2><div class="muted">Ouvre la démonstration complète sur les traces numériques.</div></div></div>
+<div class="panel"><p>Retrouve l'expérience interactive qui montre comment les cookies, l'historique et les actions de navigation peuvent créer des traces numériques.</p><div class="actions"><a class="btn primary" href="simulation_traces_numeriques.html">Lancer la simulation complète ↗</a></div><p class="notice">Le fichier de simulation doit être placé dans le même dossier que ce mini-site. S'il n'est pas fourni, ce bouton ne pourra pas l'ouvrir.</p></div>
+</section>
+</main>
+<footer class="footer">CYBERLAB · Projet pédagogique de sensibilisation à la cybersécurité.<br>Défis fictifs, sans collecte de données personnelles. Les scores restent sur l'appareil et ne sont pas transmis à un serveur.</footer>
+</div>
+<script>
+const questions=[
+{topic:"TRACES NUMÉRIQUES",q:"Laquelle de ces actions peut laisser une trace numérique ?",a:["Visiter une page web","Éteindre l'écran","Fermer un cahier"],c:0,e:"La visite d'une page peut apparaître dans l'historique ou générer des données techniques, selon le navigateur et le site."},
+{topic:"COOKIES",q:"À quoi servent principalement les cookies ?",a:["Accélérer physiquement l'ordinateur","Mémoriser certaines préférences ou sessions","Remplacer un antivirus"],c:1,e:"Les cookies peuvent mémoriser une session, un panier ou des préférences. Certains servent aussi au suivi publicitaire."},
+{topic:"HTTPS",q:"Que signifie HTTPS pour une connexion web ?",a:["Les échanges entre navigateur et site sont chiffrés","Le site est forcément honnête","Le site ne collecte aucune donnée"],c:0,e:"HTTPS chiffre les échanges, mais ne garantit pas à lui seul que le site est légitime ou digne de confiance."},
+{topic:"CONFIDENTIALITÉ",q:"La navigation privée empêche-t-elle tous les sites de voir ton activité ?",a:["Oui, totalement","Non, elle limite surtout les traces conservées localement","Oui, elle rend anonyme sur Internet"],c:1,e:"La navigation privée limite notamment l'enregistrement local de l'historique, mais ne rend pas anonyme auprès des sites, du réseau ou du fournisseur d'accès."},
+{topic:"PROTECTION",q:"Quel est le meilleur réflexe face à une demande d'information inhabituelle ?",a:["Envoyer les informations immédiatement","Vérifier la demande par un canal officiel","Utiliser le même mot de passe partout"],c:1,e:"Vérifie l'identité du demandeur via un site ou un contact officiel et ne communique jamais un mot de passe par message."}
+];
+let index=0,score=0,locked=false;
+const $=id=>document.getElementById(id);
+function render(){
+ const q=questions[index];locked=false;$("counter").textContent=`QUESTION ${String(index+1).padStart(2,"0")} / 05`;$("topic").textContent=q.topic;$("question").textContent=q.q;$("answers").innerHTML="";$("feedback").textContent="Choisis une réponse pour découvrir l'explication.";$("next").disabled=true;$("next").textContent=index===questions.length-1?"Voir le résultat →":"Question suivante →";$("bar").style.width=(index/questions.length*100)+"%";
+ q.a.forEach((label,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+label;b.onclick=()=>choose(i);$("answers").appendChild(b)});$("score").textContent=score+"/"+questions.length;
+}
+function choose(i){if(locked)return;locked=true;const q=questions[index];const buttons=[...$("answers").children];buttons.forEach((b,n)=>{b.disabled=true;if(n===q.c)b.classList.add("correct");else if(n===i)b.classList.add("wrong")});if(i===q.c)score++;$("score").textContent=score+"/"+questions.length;$("feedback").textContent=(i===q.c?"Bonne réponse. ":"Pas tout à fait. ")+q.e;$("next").disabled=false;$("bar").style.width=((index+1)/questions.length*100)+"%"}
+$("next").onclick=()=>{if(!locked)return;if(index<questions.length-1){index++;render()}else{$("question").textContent=`Défi terminé : ${score}/5`; $("topic").textContent="RÉSULTAT";$("answers").innerHTML="";$("feedback").textContent=score===5?"Excellent ! Tu maîtrises les bases.":score>=3?"Bon travail. Continue à appliquer ces réflexes.":"Relis les explications et réessaie : chaque bonne pratique compte.";$("next").disabled=true;$("bar").style.width="100%"}};
+$("restart").onclick=()=>{index=0;score=0;render()};render();
+document.querySelectorAll("[data-phish]").forEach(b=>b.onclick=()=>{$("phishResult").textContent=b.dataset.phish==="good"?"Bonne réaction. Les messages urgents qui réclament un mot de passe sont suspects. Accède au service en tapant toi-même son adresse officielle.":"Ce choix est risqué. Ne clique pas sur un lien reçu dans un message suspect et ne communique jamais ton mot de passe. Vérifie par un canal officiel."});
+document.querySelectorAll("[data-privacy]").forEach(b=>b.onclick=()=>{$("privacyResult").textContent=b.dataset.privacy==="good"?"Exact. Refuse les accès qui ne sont pas nécessaires à la fonction utilisée. Tu peux généralement modifier ces autorisations dans les paramètres.":"Il vaut mieux refuser. Une application ou un site ne devrait recevoir que les autorisations indispensables à son fonctionnement."});
+</script>
+</body></html>
